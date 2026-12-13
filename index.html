@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#081a3a;--navy2:#0d2a5c;--gold:#c9a227;--gold2:#e6c65a;--gold-soft:#f7ecd0;--ink:#16233c;--muted:#5a6a86;--line:#dde4f0;--bg:#f4f6fb;--green:#128c4a;--green2:#0e7a3f;--radius:18px;--shadow:0 14px 36px rgba(8,26,58,.12)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip;max-width:100%}
 body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 74px)}
 h1,h2,h3,h4{font-family:"Archivo",sans-serif;line-height:1.12;margin:0;color:var(--navy)}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
@@ -25,16 +25,18 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .btn-navy{background:var(--navy);color:#fff}
 header{position:sticky;top:0;z-index:60;background:rgba(8,26,58,.97);border-bottom:1px solid rgba(201,162,39,.35)}
-.nav{display:flex;align-items:center;gap:18px;min-height:68px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;margin-right:auto;flex:0 0 auto}
-.brand img{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}
-.brand b{font-family:"Archivo";font-size:1.45rem;letter-spacing:.18em;display:block;line-height:1}
-.brand small{display:block;color:var(--gold2);font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;line-height:1.4;margin-top:3px}
-.nav nav{display:flex;gap:4px}
-.nav nav a{color:#dbe6f7;text-decoration:none;font-weight:600;font-size:.88rem;padding:10px 9px;white-space:nowrap;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav{display:flex;align-items:center;gap:12px;min-height:68px;flex-wrap:nowrap;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;margin-right:auto;flex:0 1 auto;min-width:0}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:2px;flex:0 0 auto}
+.brand b{font-family:"Archivo";font-size:1.35rem;letter-spacing:.16em;display:block;line-height:1}
+.brand small{display:block;color:var(--gold2);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;line-height:1.4;margin-top:3px;white-space:nowrap}
+.nav nav{display:flex;gap:2px;flex:0 1 auto;min-width:0}
+.nav nav a{color:#dbe6f7;text-decoration:none;font-weight:600;font-size:.83rem;padding:9px 7px;white-space:nowrap;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
 .nav nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.nav .btn{min-height:46px;padding:10px 20px}
-@media(max-width:1080px){.nav nav{display:none}}
+.nav .btn{min-height:44px;padding:9px 17px;flex:0 0 auto;white-space:nowrap}
+@media(max-width:1180px){.nav{gap:8px}.nav nav a{font-size:.79rem;padding:8px 5px}.brand b{font-size:1.22rem}.nav .btn{padding:9px 14px;font-size:.92rem}}
+@media(max-width:1040px){.nav nav{display:none}}
+@media(max-width:520px){.wrap.nav{padding:0 14px;gap:10px;min-height:62px}.brand img{width:40px;height:40px}.brand b{font-size:1.18rem;letter-spacing:.13em}.brand small{font-size:.5rem;letter-spacing:.09em}.nav .btn{min-height:42px;padding:8px 15px;font-size:.92rem}}
 .hero{background:radial-gradient(900px 480px at 85% -10%,#1b4a96 0%,transparent 60%),linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;padding:56px 0 0;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(2.1rem,5vw,3.5rem);font-weight:900}
@@ -284,11 +286,11 @@ footer a:hover{color:var(--gold2)}
       <span><b>VETOR</b><small>Centro de Formação<br>de Vigilantes · SP</small></span>
     </a>
     <nav aria-label="Navegação principal">
-      <a href="#mercado">Mercado</a><a href="#pesquisa">Pesquisa em PDF</a><a href="#areas">Áreas</a><a href="#cursos">Cursos e preços</a>
+      <a href="#mercado">Mercado</a><a href="#pesquisa">Pesquisa</a><a href="#cursos">Cursos</a>
       <a href="#qual-curso">Qual curso?</a>
       <a href="#proprietario">Proprietário</a>
       <a href="#documentos">Documentos</a>
-      <a href="#cursos-livres">Livres e empresas</a><a href="#empresas">Empresas</a>
+      <a href="#cursos-livres">Livres/Empresas</a>
       <a href="#faq">Dúvidas</a>
     </nav>
     <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5511934250737?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20os%20cursos%20da%20Vetor%20-%20Centro%20de%20Forma%C3%A7%C3%A3o%20de%20Vigilantes.">WhatsApp</a>
@@ -546,7 +548,7 @@ footer a:hover{color:var(--gold2)}
       <div class="cmp-scroll"><table id="cmpTable" aria-label="Tabela comparativa de cursos"></table></div>
       <p style="color:#9fb6dc;margin-top:14px;font-size:.9rem">Toque em “Comparar” em outro cartão para adicionar (até 3). Toque de novo para remover.</p>
     </div>
-    <div class="note"><b>Como definimos os preços (pesquisa na capital paulista, 13/12/2026):</b> levantamos os preços públicos das escolas de formação de São Paulo/SP e das principais referências do setor. Na capital, a <a target="_blank" rel="noopener" href="https://br.linkedin.com/company/moduspro">Modus</a> anunciou em novembro de 2026 formação de vigilante de R$ 1.145 (promoção de R$ 930), atualização de R$ 470 (promoção de R$ 400) e escolta armada/transporte de valores de R$ 670 (promoção de R$ 490); a Provig (Grupo Protege), também na capital, não publica tabela de preços e fez campanha de 30% em cursos extracurriculares em novembro de 2026 (<a target="_blank" rel="noopener" href="https://blog.protege.com.br/formacao-de-vigilante/saiba-tudo-sobre-cursos-de-formacao-de-vigilantes/">blog da Protege</a> · <a target="_blank" rel="noopener" href="https://revistakdea360.com.br/noticia/101201/black-friday-provig-oferece-30-de-desconto-em-capacitacoes-de-seguranca-e-facilities">campanha Provig</a>). Nas capitais, as faixas praticadas ficam em torno de R$ 800 a R$ 1.600 na formação, R$ 450 a R$ 850 na reciclagem básica, R$ 650 a R$ 1.250 na escolta armada e R$ 650 a R$ 1.400 na segurança pessoal (<a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/reciclagem-de-vigilante-2027-valor-prazo-2-anos-quem-paga/">reciclagem</a> · <a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/curso-de-escolta-armada-salario-requisitos-2026/">escolta</a> · <a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/curso-de-seguranca-pessoal-salario-vagas-requisitos/">segurança pessoal</a> · <a target="_blank" rel="noopener" href="https://www.escoltaarmadabrasil.com.br/2026/12/como-escolher-melhor-escola-de-formacao.html">formação</a>). Ajustamos nossa tabela a essa base paulista e aplicamos o posicionamento VETOR (+20%): o resultado é o <b>preço cheio</b> de cada cartão — ex.: Formação de Vigilante R$ 1.548. <b>Pagamento somente via PIX, pelo preço cheio</b> (sem desconto pelo meio de pagamento). O desconto é o do <b>combo de carreira, oportunidade única por tempo limitado</b>: 1 curso = preço cheio; 2 cursos juntos = <b>10% OFF no 2º curso</b>; 3 ou mais cursos juntos = <b>20% OFF em todos os cursos</b>. <b>Nova regra das atualizações:</b> todos os cursos de atualização/reciclagem foram remodelados para custar <b>15% a 18% menos</b> que o curso de formação ou aperfeiçoamento correspondente (ex.: CAVG 17% abaixo do CFVG; CASP 18% abaixo do CSPE; CAEA e CAOP 15% abaixo de CEAR e CFOP) — o percentual exato está no cartão de cada atualização, e sobre esse novo preço ainda vale a progressão do combo. Valores a confirmar na matrícula, sem exames médico e psicológico quando exigidos; turmas e condições confirmadas no atendimento.</div>
+    <div class="note"><b>Como definimos os preços (pesquisa na capital paulista, 13/12/2026):</b> levantamos os preços públicos das escolas de formação de São Paulo/SP e das principais referências do setor. Na capital, a <a target="_blank" rel="noopener" href="https://br.linkedin.com/company/moduspro">Modus</a> anunciou em novembro de 2026 formação de vigilante de R$ 1.145 (promoção de R$ 930), atualização de R$ 470 (promoção de R$ 400) e escolta armada/transporte de valores de R$ 670 (promoção de R$ 490); a Provig (Grupo Protege), também na capital, não publica tabela de preços e fez campanha de 30% em cursos extracurriculares em novembro de 2026 (<a target="_blank" rel="noopener" href="https://blog.protege.com.br/formacao-de-vigilante/saiba-tudo-sobre-cursos-de-formacao-de-vigilantes/">blog da Protege</a> · <a target="_blank" rel="noopener" href="https://revistakdea360.com.br/noticia/101201/black-friday-provig-oferece-30-de-desconto-em-capacitacoes-de-seguranca-e-facilities">campanha Provig</a>). Nas capitais, as faixas praticadas ficam em torno de R$ 800 a R$ 1.600 na formação, R$ 450 a R$ 850 na reciclagem básica, R$ 650 a R$ 1.250 na escolta armada e R$ 650 a R$ 1.400 na segurança pessoal (<a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/reciclagem-de-vigilante-2027-valor-prazo-2-anos-quem-paga/">reciclagem</a> · <a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/curso-de-escolta-armada-salario-requisitos-2026/">escolta</a> · <a target="_blank" rel="noopener" href="https://alertatrabalhador.com.br/curso-de-seguranca-pessoal-salario-vagas-requisitos/">segurança pessoal</a> · <a target="_blank" rel="noopener" href="https://www.escoltaarmadabrasil.com.br/2026/12/como-escolher-melhor-escola-de-formacao.html">formação</a>). Ajustamos nossa tabela a essa base paulista e aplicamos o posicionamento VETOR (+20%): o resultado é o <b>preço cheio</b> de cada cartão — ex.: Formação de Vigilante R$ 1.548. <b>Pagamento somente via PIX, pelo preço cheio</b> (sem desconto pelo meio de pagamento). O desconto é o do <b>combo de carreira, oportunidade única por tempo limitado</b>: 1 curso = preço cheio; 2 cursos juntos = <b>10% OFF no 2º curso</b>; 3 ou mais cursos juntos = <b>20% OFF em todos os cursos</b>. <b>Nova regra das atualizações:</b> todos os cursos de atualização/reciclagem foram remodelados para custar <b>35% menos</b> que o curso de formação ou aperfeiçoamento correspondente (ex.: CAVG de R$ 1.548 para <b>R$ 1.006</b>; CASP de R$ 1.392 para <b>R$ 905</b>; CATV, CAEA e CAEV de R$ 924 para <b>R$ 601</b>) — o percentual está indicado no cartão de cada atualização, e sobre esse novo preço ainda vale a progressão do combo. Valores a confirmar na matrícula, sem exames médico e psicológico quando exigidos; turmas e condições confirmadas no atendimento.</div>
   </div>
 </section>
 
@@ -768,7 +770,7 @@ footer a:hover{color:var(--gold2)}
       <details><summary>Faltou algum curso da Portaria 22/2026 no catálogo?</summary><p>Não. Conferimos os Anexos I a XX um a um: formação e atualização de vigilante (CFVG/CAVG), transporte de valores (CTVA/CATV), escolta armada (CEAR/CAEA), segurança pessoal (CSPE/CASP), segurança de eventos (CSEV/CAEV), armas de menor potencial ofensivo básico e avançado (CBPO/CAPO), vigilante supervisor (CFVS/CAVS) e segurança eletrônica — operador (CFOP/CAOP), técnico externo (CFTE/CATE) e supervisor de monitoramento (CFSM/CASM). São os 20 cursos regulamentados, todos aqui com as disciplinas da grade oficial.</p></details>
       <details><summary>E o curso de gestor em segurança? É regulamentado pela PF?</summary><p>O gestor de segurança privada é previsto na Lei nº 14.967/2024 como profissional de nível superior (a formação de referência é o tecnólogo em Gestão de Segurança Privada, de 1.600 horas, reconhecido pelo MEC) e não tem plano de curso na Portaria nº 22/2026. Por isso, na VETOR ele é oferecido como curso livre de aperfeiçoamento profissional (120 h), claramente identificado como “livre” no catálogo — ele desenvolve competências de gestão, riscos e planos de segurança, mas não substitui diploma de nível superior nem habilitação da PF. O mesmo vale para o curso livre de liderança para supervisor, que prepara para o CFVS regulamentado.</p></details>
       <details><summary>Onde vejo as disciplinas de cada curso?</summary><p>Em cada cartão do catálogo, toque em “Ver disciplinas e carga horária”: a grade abre com todas as disciplinas do plano de curso da Portaria 22/2026 e a carga horária de cada uma, incluindo as horas de avaliação. Nos cursos livres, a grade é o plano próprio da VETOR.</p></details>
-      <details><summary>Por que a atualização agora custa 15% a 18% menos que a formação?</summary><p>Remodelamos todos os preços de atualização/reciclagem com uma regra única e transparente: cada atualização custa <strong>15% a 18% menos</strong> que o curso de formação ou aperfeiçoamento correspondente — CAVG 17% abaixo do CFVG (R$ 1.548 → R$ 1.285), CATV 16% abaixo do CTVA, CAEA 15% abaixo do CEAR, CASP 18% abaixo do CSPE, CAEV 17% abaixo do CSEV, CAVS 16% abaixo do CFVS, CAOP 15% abaixo do CFOP, CATE 17% abaixo do CFTE e CASM 16% abaixo do CFSM. O percentual exato está no cartão de cada curso e, sobre o novo preço, ainda vale o combo por tempo limitado (10% OFF como 2º curso; 20% OFF em 3 ou mais).</p></details>
+      <details><summary>Por que a atualização agora custa 35% menos que a formação?</summary><p>Remodelamos todos os preços de atualização/reciclagem com uma regra única e transparente: cada atualização custa <strong>35% menos</strong> que o curso de formação ou aperfeiçoamento correspondente — CAVG: R$ 1.548 → <strong>R$ 1.006</strong>; CATV, CAEA e CAEV: R$ 924 → <strong>R$ 601</strong>; CASP e CASM: R$ 1.392 → <strong>R$ 905</strong>; CAVS: R$ 2.328 → <strong>R$ 1.513</strong>; CAOP: R$ 1.080 → <strong>R$ 702</strong>; CATE: R$ 1.236 → <strong>R$ 803</strong>. O percentual está indicado no cartão de cada curso e, sobre o novo preço, ainda vale o combo por tempo limitado (10% OFF como 2º curso; 20% OFF em 3 ou mais).</p></details>
       <details><summary>Os cursos livres substituem a formação de vigilante da PF?</summary><p>Não. Porteiro, vigia, controlador de acesso, zeladoria, sindicância profissional, direção, inteligência, IA, pentest, proteção de ativos e palestras são <strong>cursos livres complementares</strong>, sem plano na Portaria nº 22/2026: eles qualificam para funções de apoio, direção, análise e liderança, mas não habilitam como vigilante, escolta armada, transporte de valores ou segurança pessoal. A extensão livre de armamento e tiro é só para profissionais já habilitados e legalmente autorizados, com conferência documental.</p></details>
       <details><summary>O que mudou com a Portaria 22/2026?</summary><p>Ela estabeleceu os novos planos de curso (conteúdo, carga horária e requisitos) de formação, aperfeiçoamento e atualização, revogando a Portaria nº 16/2024. Entraram planos próprios para vigilante supervisor (120 h/a), operador, técnico externo e supervisor de monitoramento, além das armas de menor potencial ofensivo (CBPO e CAPO, 25 h/a cada).</p></details>
     </div>
@@ -799,7 +801,7 @@ footer a:hover{color:var(--gold2)}
         <a href="#proprietario">Conheça o proprietário</a> · <a target="_blank" rel="noopener" href="https://marcuspasserine.base44.app">marcuspasserine.base44.app</a>
       </div>
     </div>
-    <p class="legal">Preços sujeitos a confirmação na matrícula, definidos a partir de pesquisa de mercado na cidade de São Paulo/SP (consultada em 13/12/2026, fontes na seção de cursos); pagamento somente via PIX, pelo preço cheio. Combo de carreira por tempo limitado: 2 cursos fechados em conjunto com 10% de desconto no segundo curso e 3 ou mais cursos fechados em conjunto com 20% de desconto em todos os cursos do pacote; exames médico e psicológico não incluídos quando exigidos. Cargas horárias, disciplinas, anexos e pré-requisitos dos cursos regulamentados conforme a Portaria nº 22-CGCSP/DPA/PF, de 15/06/2026 (DOU de 17/06/2026) e a Lei nº 14.967/2024. Cursos identificados como “livres” (gestor, liderança, riscos, monitoramento avançado, armamento e tiro para habilitados, zeladoria, sindicância/síndico profissional, porteiro, vigia, controlador de acesso, direção defensiva e evasiva, condução econômica, inteligência e contrainteligência, IA, pentest ético e autorizado, proteção de ativos e palestras para empresas) são de aperfeiçoamento profissional, sem plano de curso na Portaria 22/2026 e sem substituir habilitação da PF ou diploma de nível superior; preços por pessoa e de turma fechada definidos por pesquisa de mercado consultada em 13/12/2026, com fontes na seção de cursos livres. Atualizações remodeladas para 15% a 18% abaixo do curso correspondente, percentual indicado em cada cartão. Estatísticas de mercado: Anuário Brasileiro de Segurança Pública 2026 (PF/FENAVIST) e convenção coletiva SP 2026/2027, com fontes linkadas na seção Mercado de trabalho — confirme requisitos, turmas, endereço e condições vigentes no atendimento antes de se matricular. © 2026 Vetor - Centro de Formação de Vigilantes.</p>
+    <p class="legal">Preços sujeitos a confirmação na matrícula, definidos a partir de pesquisa de mercado na cidade de São Paulo/SP (consultada em 13/12/2026, fontes na seção de cursos); pagamento somente via PIX, pelo preço cheio. Combo de carreira por tempo limitado: 2 cursos fechados em conjunto com 10% de desconto no segundo curso e 3 ou mais cursos fechados em conjunto com 20% de desconto em todos os cursos do pacote; exames médico e psicológico não incluídos quando exigidos. Cargas horárias, disciplinas, anexos e pré-requisitos dos cursos regulamentados conforme a Portaria nº 22-CGCSP/DPA/PF, de 15/06/2026 (DOU de 17/06/2026) e a Lei nº 14.967/2024. Cursos identificados como “livres” (gestor, liderança, riscos, monitoramento avançado, armamento e tiro para habilitados, zeladoria, sindicância/síndico profissional, porteiro, vigia, controlador de acesso, direção defensiva e evasiva, condução econômica, inteligência e contrainteligência, IA, pentest ético e autorizado, proteção de ativos e palestras para empresas) são de aperfeiçoamento profissional, sem plano de curso na Portaria 22/2026 e sem substituir habilitação da PF ou diploma de nível superior; preços por pessoa e de turma fechada definidos por pesquisa de mercado consultada em 13/12/2026, com fontes na seção de cursos livres. Atualizações remodeladas para 35% abaixo do curso de formação ou aperfeiçoamento correspondente, percentual indicado em cada cartão. Estatísticas de mercado: Anuário Brasileiro de Segurança Pública 2026 (PF/FENAVIST) e convenção coletiva SP 2026/2027, com fontes linkadas na seção Mercado de trabalho — confirme requisitos, turmas, endereço e condições vigentes no atendimento antes de se matricular. © 2026 Vetor - Centro de Formação de Vigilantes.</p>
   </div>
 </footer>
 
@@ -817,31 +819,31 @@ var COURSES=[
 {code:"CFVG",cat:"formacao",name:"Formação de Vigilante",hours:200,annex:"Anexo I",price:1548,tag:"Mais procurado",ele:false,
  desc:"A porta de entrada da profissão: legislação, vigilância patrimonial, defesa pessoal, primeiros socorros, prevenção a incêndio, armas de menor potencial ofensivo e armamento e tiro.",
  req:"21 anos, ensino fundamental completo e requisitos legais (Lei 14.967/2024)."},
-{code:"CAVG",cat:"atualizacao",name:"Atualização de Vigilante (Reciclagem)",hours:50,annex:"Anexo II",price:1285,upd:{base:"CFVG",basePrice:1548,pct:17},tag:"Renove seu registro",ele:false,
+{code:"CAVG",cat:"atualizacao",name:"Atualização de Vigilante (Reciclagem)",hours:50,annex:"Anexo II",price:1006,upd:{base:"CFVG",basePrice:1548,pct:35},tag:"Renove seu registro",ele:false,
  desc:"Reciclagem obrigatória a cada 2 anos para manter o registro válido: atualização técnica, jurídica, prática e avaliação de tiro.",
  req:"CFVG concluído."},
 {code:"CTVA",cat:"aperfeicoamento",name:"Aperfeiçoamento em Transporte de Numerário, Bens ou Valores",hours:50,annex:"Anexo III",price:924,tag:"",ele:false,
  desc:"Habilita para o carro-forte: procedimentos de transporte de valores, situações de emergência, armamento e tiro com pistola.",
  req:"CFVG concluído e atualização em dia."},
-{code:"CATV",cat:"atualizacao",name:"Atualização em Transporte de Numerário, Bens ou Valores",hours:50,annex:"Anexo IV",price:776,upd:{base:"CTVA",basePrice:924,pct:16},tag:"",ele:false,
+{code:"CATV",cat:"atualizacao",name:"Atualização em Transporte de Numerário, Bens ou Valores",hours:50,annex:"Anexo IV",price:601,upd:{base:"CTVA",basePrice:924,pct:35},tag:"",ele:false,
  desc:"Reciclagem da extensão de transporte de valores, reforçando técnicas, legislação e prática de tiro.",
  req:"CTVA concluído."},
 {code:"CEAR",cat:"aperfeicoamento",name:"Aperfeiçoamento em Escolta Armada",hours:50,annex:"Anexo V",price:924,tag:"",ele:false,
  desc:"Proteção de cargas e comboios em deslocamento: planejamento, análise de risco, condução e resposta a emergências.",
  req:"CFVG concluído e atualização em dia."},
-{code:"CAEA",cat:"atualizacao",name:"Atualização em Escolta Armada",hours:50,annex:"Anexo VI",price:785,upd:{base:"CEAR",basePrice:924,pct:15},tag:"",ele:false,
+{code:"CAEA",cat:"atualizacao",name:"Atualização em Escolta Armada",hours:50,annex:"Anexo VI",price:601,upd:{base:"CEAR",basePrice:924,pct:35},tag:"",ele:false,
  desc:"Reciclagem da escolta armada para manter a habilitação e a prática em dia.",
  req:"CEAR concluído."},
 {code:"CSPE",cat:"aperfeicoamento",name:"Aperfeiçoamento em Segurança Pessoal",hours:50,annex:"Anexo VII",price:1392,tag:"Alta remuneração",ele:false,
  desc:"Proteção de executivos, autoridades e famílias: análise de risco, deslocamentos, postura discreta e situações de emergência.",
  req:"CFVG concluído e atualização em dia."},
-{code:"CASP",cat:"atualizacao",name:"Atualização em Segurança Pessoal",hours:50,annex:"Anexo VIII",price:1141,upd:{base:"CSPE",basePrice:1392,pct:18},tag:"",ele:false,
+{code:"CASP",cat:"atualizacao",name:"Atualização em Segurança Pessoal",hours:50,annex:"Anexo VIII",price:905,upd:{base:"CSPE",basePrice:1392,pct:35},tag:"",ele:false,
  desc:"Reciclagem da segurança pessoal privada, com revisão técnica e prática de tiro.",
  req:"CSPE concluído."},
 {code:"CSEV",cat:"aperfeicoamento",name:"Aperfeiçoamento em Segurança de Eventos",hours:50,annex:"Anexo IX",price:924,tag:"Grandes eventos",ele:false,
  desc:"Atuação em grandes eventos: controle de público, revista, gestão de riscos e resolução de emergências.",
  req:"CFVG concluído."},
-{code:"CAEV",cat:"atualizacao",name:"Atualização em Segurança de Eventos",hours:50,annex:"Anexo X",price:767,upd:{base:"CSEV",basePrice:924,pct:17},tag:"",ele:false,
+{code:"CAEV",cat:"atualizacao",name:"Atualização em Segurança de Eventos",hours:50,annex:"Anexo X",price:601,upd:{base:"CSEV",basePrice:924,pct:35},tag:"",ele:false,
  desc:"Atualização e revalidação da qualificação para segurança de eventos.",
  req:"CSEV concluído."},
 {code:"CBPO",cat:"aperfeicoamento",name:"Básico de Armas de Menor Potencial Ofensivo",hours:25,annex:"Anexo XI",price:612,tag:"Novo · Portaria 22",ele:false,
@@ -853,25 +855,25 @@ var COURSES=[
 {code:"CFVS",cat:"formacao",name:"Formação de Vigilante Supervisor",hours:120,annex:"Anexo XIII",price:2328,tag:"Novo · Portaria 22",ele:false,
  desc:"O degrau de liderança: controle operacional dos serviços de segurança, gestão de equipes e postos, armamento e tiro avançados.",
  req:"CFVG concluído e experiência mínima de 2 anos em segurança privada."},
-{code:"CAVS",cat:"atualizacao",name:"Atualização de Vigilante Supervisor",hours:50,annex:"Anexo XIV",price:1956,upd:{base:"CFVS",basePrice:2328,pct:16},tag:"",ele:false,
+{code:"CAVS",cat:"atualizacao",name:"Atualização de Vigilante Supervisor",hours:50,annex:"Anexo XIV",price:1513,upd:{base:"CFVS",basePrice:2328,pct:35},tag:"",ele:false,
  desc:"Reciclagem do vigilante supervisor, atualizando gestão operacional e prática de tiro.",
  req:"CFVS concluído."},
 {code:"CFOP",cat:"formacao",name:"Formação de Operador de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XV",price:1080,tag:"CFTV · Monitoramento",ele:true,
  desc:"Operação de CFTV, alarmes e controle de acesso em centrais de monitoramento: a trilha de entrada da segurança eletrônica.",
  req:"Requisitos legais de admissão (Lei 14.967/2024)."},
-{code:"CAOP",cat:"atualizacao",name:"Atualização de Operador de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XVI",price:918,upd:{base:"CFOP",basePrice:1080,pct:15},tag:"",ele:true,
+{code:"CAOP",cat:"atualizacao",name:"Atualização de Operador de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XVI",price:702,upd:{base:"CFOP",basePrice:1080,pct:35},tag:"",ele:true,
  desc:"Atualização do operador de monitoramento para manter a habilitação em dia.",
  req:"CFOP concluído."},
 {code:"CFTE",cat:"formacao",name:"Formação de Técnico Externo de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XVII",price:1236,tag:"Novo · Portaria 22",ele:true,
  desc:"Instalação, manutenção e vistoria externa de equipamentos de segurança eletrônica em campo.",
  req:"Requisitos legais de admissão (Lei 14.967/2024)."},
-{code:"CATE",cat:"atualizacao",name:"Atualização de Técnico Externo de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XVIII",price:1026,upd:{base:"CFTE",basePrice:1236,pct:17},tag:"",ele:true,
+{code:"CATE",cat:"atualizacao",name:"Atualização de Técnico Externo de Sistema Eletrônico de Segurança",hours:50,annex:"Anexo XVIII",price:803,upd:{base:"CFTE",basePrice:1236,pct:35},tag:"",ele:true,
  desc:"Atualização do técnico externo de segurança eletrônica.",
  req:"CFTE concluído."},
 {code:"CFSM",cat:"formacao",name:"Formação de Supervisor de Monitoramento de Sistema Eletrônico",hours:50,annex:"Anexo XIX",price:1392,tag:"Novo · Portaria 22",ele:true,
  desc:"Coordenação de centrais de monitoramento e equipes de operadores: o cargo de chefia da segurança eletrônica.",
  req:"Requisitos legais de admissão (Lei 14.967/2024)."},
-{code:"CASM",cat:"atualizacao",name:"Atualização de Supervisor de Monitoramento de Sistema Eletrônico",hours:50,annex:"Anexo XX",price:1169,upd:{base:"CFSM",basePrice:1392,pct:16},tag:"",ele:true,
+{code:"CASM",cat:"atualizacao",name:"Atualização de Supervisor de Monitoramento de Sistema Eletrônico",hours:50,annex:"Anexo XX",price:905,upd:{base:"CFSM",basePrice:1392,pct:35},tag:"",ele:true,
  desc:"Atualização do supervisor de monitoramento para manter a habilitação válida.",
  req:"CFSM concluído."}
 ];
@@ -949,7 +951,7 @@ function render(){
     '<details class="disc"><summary>Ver disciplinas e carga horária ('+(DISC[c.code]||[]).length+')</summary><ul>'+(DISC[c.code]||[]).map(function(d){var pp=d.split(" — ");return "<li>"+pp[0]+(pp[1]?" — <b>"+pp[1]+"</b>":"")+"</li>";}).join("")+"</ul></details>"+
     '<p class="req"><b>Pré-requisito:</b> '+c.req+"</p>"+
     '<div class="price-row"><div><small>Preço cheio · somente via PIX</small><span class="pix-price">'+brl(c.price)+'</span></div><div class="pix-box"><span class="pix-seal">Até 20% OFF no combo</span><small style="text-align:right">Oportunidade única<br>por tempo limitado</small></div></div>'+
-    (c.upd?'<div class="upd-box"><b>Preço de atualização remodelado:</b> '+c.upd.pct+'% abaixo do curso correspondente ('+c.upd.base+' · '+brl(c.upd.basePrice)+' → <b>'+brl(c.price)+'</b>), antes do desconto do combo.</div>':"")+
+    (c.upd?'<div class="upd-box"><b>Atualização 35% mais barata:</b> '+c.upd.pct+'% abaixo do curso de formação/aperfeiçoamento correspondente ('+c.upd.base+' · '+brl(c.upd.basePrice)+' → <b>'+brl(c.price)+'</b>), antes do desconto do combo.</div>':"")+
     '<div class="combo-box"><b>Combo de carreira — este curso sai por:</b><ul><li><span>1 curso (preço cheio)</span><strong>'+brl(c.price)+'</strong></li><li><span>Como 2º curso (10% OFF nele)</span><strong>'+brl(segundo)+'</strong></li><li><span>Em 3+ cursos (20% OFF em todos)</span><strong>'+brl(combo3)+'</strong></li></ul></div>' +
     '<div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(msg)+'">Matricular no WhatsApp</a>'+
     '<button type="button" class="cmp-btn'+(sel?" sel":"")+'" data-cmp="'+c.code+'" aria-pressed="'+sel+'">'+(sel?"✓ Comparando":"Comparar")+"</button></div></article>";
@@ -1080,9 +1082,9 @@ var QUIZ={
  iniciante:{t:"Seu curso é a Formação de Vigilante (CFVG) — 200 h/a · R$ 1.548 (preço cheio, somente via PIX)",
   p:"É a habilitação que abre a profissão. Você precisa ter 21 anos e ensino fundamental completo. Depois dela, você pode fazer as extensões (escolta, valores, segurança pessoal, eventos) e, com 2 anos de experiência, a formação de supervisor. Se preferir tecnologia a posto armado, veja também o Operador de Sistema Eletrônico (CFOP).",
   m:"Olá! Nunca fui vigilante e quero começar pela Formação de Vigilante (CFVG) na Vetor - Centro de Formação de Vigilantes (R$ 1.548, somente via PIX). Quero aproveitar o combo por tempo limitado: 2 cursos com 10% OFF no 2º e 3 ou mais com 20% OFF em todos. Pode me passar turmas, documentos e valores?"},
- reciclagem:{t:"Você precisa da Atualização de Vigilante (CAVG) — 50 h/a · R$ 1.285 (preço cheio, somente via PIX)",
+ reciclagem:{t:"Você precisa da Atualização de Vigilante (CAVG) — 50 h/a · R$ 1.006 (35% abaixo da formação de R$ 1.548; preço cheio, somente via PIX)",
   p:"A reciclagem a cada 2 anos mantém seu registro válido. Se você tem extensão (transporte de valores, escolta, segurança pessoal ou eventos), atualize também a extensão correspondente — CATV, CAEA, CASP ou CAEV. Mande a data de vencimento que montamos seu pacote.",
-  m:"Olá! Já sou vigilante e preciso fazer minha reciclagem (CAVG) na Vetor - Centro de Formação de Vigilantes (R$ 1.285, somente via PIX). Quero aproveitar o combo por tempo limitado: 2 cursos com 10% OFF no 2º e 3 ou mais com 20% OFF em todos. Pode me passar turmas e documentos?"},
+  m:"Olá! Já sou vigilante e preciso fazer minha reciclagem (CAVG) na Vetor - Centro de Formação de Vigilantes (R$ 1.006 — 35% abaixo da formação; somente via PIX). Quero aproveitar o combo por tempo limitado: 2 cursos com 10% OFF no 2º e 3 ou mais com 20% OFF em todos. Pode me passar turmas e documentos?"},
  extensao:{t:"Escolha sua especialização: extensões de 50 h/a a partir de R$ 924 (preço cheio, somente via PIX)",
   p:"Transporte de valores (CTVA) e escolta armada (CEAR) para o mundo do carro-forte e das cargas; segurança pessoal (CSPE) para proteção executiva; eventos (CSEV) para grandes shows e estádios; armas de menor potencial (CBPO/CAPO); ou a trilha de monitoramento (CFOP → CFSM). Todas exigem o CFVG concluído, exceto a trilha eletrônica.",
   m:"Olá! Já sou vigilante e quero uma especialização na Vetor - Centro de Formação de Vigilantes (pagamento somente via PIX). Quero aproveitar o combo por tempo limitado: 2 cursos com 10% OFF no 2º e 3 ou mais com 20% OFF em todos. Pode me ajudar a escolher entre escolta, valores, segurança pessoal, eventos e monitoramento?"},
